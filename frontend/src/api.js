@@ -1,0 +1,15 @@
+import axios from "axios";
+
+const baseURL = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000";
+
+export const api = axios.create({ baseURL });
+
+export async function fetchBooks(params) {
+  const { data } = await api.get("/api/books", { params });
+  return data;
+}
+
+export async function fetchBook(id) {
+  const { data } = await api.get(`/api/books/${id}`);
+  return data;
+}
